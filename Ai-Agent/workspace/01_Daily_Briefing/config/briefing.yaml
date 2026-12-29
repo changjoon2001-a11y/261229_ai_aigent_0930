@@ -1,0 +1,53 @@
+# NANA 정기 브리핑 설정 (예시)
+# 상태: 설정 예시만 작성됨 — 이 파일을 읽는 프로그램은 아직 구현되지 않았습니다.
+# 계정 정보와 토큰은 여기에 넣지 말고 Ai-Agent/config/ 의 환경변수로 관리하세요.
+
+briefing:
+  enabled: true
+  timezone: Asia/Seoul          # 모든 시각 계산 기준 (PC 시간대와 무관)
+
+  schedule:
+    morning: "08:30"            # 아침 브리핑 - 당일 업무 준비
+    lunch: "12:00"              # 점심 브리핑 - 오전 업무 점검
+    evening: "17:30"            # 퇴근 전 브리핑 - 업무 마감 및 인수인계
+
+  duplicate_prevention: true    # 같은 날짜·시간대 브리핑 중복 실행 방지
+  running_timeout_minutes: 30   # 'running' 상태가 이 시간을 넘으면 비정상 종료로 판단
+
+  missed_briefing_detection: true
+  missed_policy:
+    grace_minutes: 60           # 예정 시각 후 이 시간 안이면 늦게라도 실행 (late)
+    resend_missed: false        # 유예 시간이 지난 브리핑은 다시 보내지 않음
+    create_missed_report: true  # 누락 보고서 생성
+    check_on_startup: true      # PC 켜짐/로그인 시 누락 점검 실행
+    always_create_handover: true  # 17:30 누락 시에도 인수인계 문서는 생성
+
+  output:
+    dir: reports/daily
+    filenames:
+      morning: "{date}_0830_아침브리핑.md"
+      lunch: "{date}_1200_점심브리핑.md"
+      evening: "{date}_1730_퇴근전브리핑.md"
+      missed_report: "{date}_{time}_브리핑누락보고.md"
+
+handover:
+  handover_enabled: true
+  filename: "{date}_업무인수인계.md"
+  dir: reports/daily
+  keep_task_id: true            # 미완료 업무는 기존 업무 ID 유지
+  mark_overdue_as_delayed: true # 마감일 지난 업무는 지연 상태로 표시
+  repeat_priority_up_to: 2      # 우선순위 1~2 업무는 다음 날 아침 브리핑에서 다시 안내
+  workdays: [mon, tue, wed, thu, fri]
+  holidays: []                  # 예: ["2027-01-01", "2027-02-08"]
+
+email:
+  initial_fetch_days: 7         # 첫 수집 시 가져올 기간
+  send_requires_approval: true  # 회신 발송은 항상 사용자 승인 필요
+
+memory:
+  database: data/nana.db
+  project_summary_dir: memory/projects
+  revalidate_after_days: 90     # 이 기간이 지난 기억은 사용 전 유효성 확인
+
+validation:
+  max_retry_rounds: 3           # 수정 후 재검증 최대 횟수

@@ -1,0 +1,12 @@
+# NANA (Ai-Agent) Python 의존성
+# 대상: Ai-Agent/workspace/01_Daily_Briefing/scripts/*.py
+#   fetch_mail.py, send_mail.py, fetch_calendar.py, notion_calendar.py, weather_check.py
+#
+# 현재 모든 스크립트는 Python 표준 라이브러리만 사용한다. (2026-12-29 확인)
+#   argparse, base64, collections, datetime, email, hashlib, html, http, imaplib, json,
+#   math, mimetypes, pathlib, re, secrets, smtplib, socket, ssl, sys, time, urllib, webbrowser
+# 따라서 pip로 설치할 외부 패키지는 없다. `pip install -r requirements.txt`는 아무것도 설치하지 않는다.
+#
+# 확인한 실행 환경: Python 3.15.3 (Windows)
+#
+# 외부 패키지를 쓰게 되면 아래에 `패키지명==버전` 형식으로 한 줄씩 추가한다.
